@@ -1,0 +1,570 @@
+/* =========================================
+   1. BASIC RESET & PAGE SETTINGS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px; /* 1rem = 16px */
+    scroll-behavior: smooth;
+}
+.pages {
+    display: none;
+}
+.pages:target {
+    display: block;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: #1e293b;
+    background-color: #ffffff;
+}
+
+/* =========================================
+   2. SIMPLE ANIMATIONS
+   ========================================= */
+/* Color-changing animation for Hero title */
+@keyframes colorChange {
+    0% {
+        color: #6ee7b7;
+    }
+    50% {
+        color: #38bdf8;
+    }
+    100% {
+        color: #a7f3d0;
+    }
+}
+
+/* Smooth fade-in when page loads */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   3. HEADER & NAVBAR (FLEXBOX)
+   ========================================= */
+header {
+    background-color: #101828;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    color: #a7f3d0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #6ee7b7;
+}
+
+/* =========================================
+   4. HERO SECTION (FLEXBOX)
+   ========================================= */
+.hero {
+    background-color: #101828;
+    color: #ffffff;
+    padding: 4rem 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+    animation: fadeIn 1s ease;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hello {
+    font-size: 1.3rem;
+    color: #a7f3d0;
+    margin-bottom: 0.5rem;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+}
+
+.white-text {
+    color: #ffffff;
+}
+
+.animated-text {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    animation: colorChange 3s infinite alternate;
+}
+
+.hero-desc {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    max-width: 32rem;
+    margin-bottom: 1.75rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    position: relative;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 14rem;
+    height: 14rem;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 0.3rem solid #10b981;
+}
+
+.badge {
+    position: absolute;
+    bottom: 0.5rem;
+    right: -0.5rem;
+    background-color: #10b981;
+    color: #052e24;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 1rem;
+}
+
+/* =========================================
+   5. BUTTONS
+   ========================================= */
+.btn-green {
+    display: inline-block;
+    background-color: #10b981;
+    color: #052e24;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-green:hover {
+    background-color: #a7f3d0;
+    transform: translateY(-0.25rem);
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 2px solid #a7f3d0;
+    color: #a7f3d0;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-outline:hover {
+    background-color: #1e293b;
+    transform: translateY(-0.25rem);
+}
+
+/* =========================================
+   6. REUSABLE SECTIONS & CSS GRIDS
+   ========================================= */
+.section {
+    padding: 4.5rem 8%;
+}
+
+.light-bg {
+    background-color: #f8fafc;
+}
+
+.container {
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    color: #101828;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: #64748b;
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+}
+
+/* 3-Column Grid */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* 2-Column Grid */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+/* Cards */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-0.4rem);
+    box-shadow: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.card h3 {
+    font-size: 1.25rem;
+    color: #101828;
+    margin-bottom: 0.6rem;
+}
+
+.card p {
+    color: #475569;
+    margin-bottom: 1.25rem;
+}
+
+.card-link {
+    display: inline-block;
+    background-color: #d1fae5;
+    color: #065f46;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.card-link:hover {
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+/* =========================================
+   7. ABOUT SECTION (FLEXBOX)
+   ========================================= */
+.about-flex {
+    display: flex;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.story-box {
+    flex: 2;
+}
+
+.story-box h3,
+.facts-box h3 {
+    font-size: 1.5rem;
+    color: #101828;
+    margin-bottom: 1rem;
+}
+
+.story-box p {
+    margin-bottom: 1rem;
+    color: #334155;
+}
+
+.story-box h4 {
+    font-size: 1.2rem;
+    margin: 1.5rem 0 0.75rem;
+}
+
+.simple-list {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.simple-list li {
+    margin-bottom: 0.5rem;
+}
+
+.facts-box {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+}
+
+.facts-box p {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+/* =========================================
+   8. SKILLS & PROJECTS EXTRAS
+   ========================================= */
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 0.65rem;
+    background-color: #d1fae5;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #10b981;
+}
+
+.project-num {
+    display: inline-block;
+    background-color: #d1fae5;
+    color: #065f46;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.tag-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 1rem;
+}
+
+/* =========================================
+   9. ACHIEVEMENTS TIMELINE
+   ========================================= */
+.timeline {
+    max-width: 45rem;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    border-left: 4px solid #10b981;
+}
+
+.timeline-item {
+    margin-bottom: 2rem;
+}
+
+.milestone {
+    color: #059669;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.timeline-item h3 {
+    margin: 0.3rem 0;
+    color: #101828;
+}
+
+.timeline-item p {
+    color: #475569;
+}
+
+/* =========================================
+   10. CONTACT SECTION (FLEXBOX)
+   ========================================= */
+.contact-flex {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.contact-info p {
+    margin-bottom: 0.8rem;
+    color: #334155;
+}
+
+.contact-form {
+    flex: 2;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 2rem;
+}
+
+.contact-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: bold;
+    margin: 1rem 0 0.4rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.4rem;
+}
+
+.contact-form textarea {
+    height: 7rem;
+    margin-bottom: 1.25rem;
+}
+
+/* =========================================
+   11. FOOTER (FLEXBOX)
+   ========================================= */
+footer {
+    background-color: #101828;
+    color: #ffffff;
+    padding: 2rem 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-logo {
+    color: #10b981;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.footer-text {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.back-top {
+    color: #a7f3d0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-top:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   12. RESPONSIVE DESIGN (TABLET & MOBILE)
+   ========================================= */
+/* Tablet Screens */
+@media (max-width: 900px) {
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-flex,
+    .contact-flex {
+        flex-direction: column;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 600px) {
+    /* Stack Hero text ABOVE image */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 5%;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    .animated-text {
+        font-size: 1.8rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* Stack all grids into 1 column */
+    .grid-3,
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
